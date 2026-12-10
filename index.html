@@ -121,8 +121,8 @@ dialog::backdrop{background:color-mix(in srgb,var(--bg) 70%,transparent);backdro
 .gh-top div:first-child{border-left:0}
 .gh-top b{display:block;font:600 clamp(20px,2.2vw,26px)/1.15 "IBM Plex Sans",sans-serif;font-variant-numeric:tabular-nums}
 .gh-top span{font:12px "IBM Plex Mono",monospace;color:var(--soft)}
-.cal{border:1px solid var(--line);padding:16px 16px 12px;width:fit-content;max-width:100%}
-.calscroll{overflow-x:auto;scrollbar-width:thin}
+.cal{border:1px solid var(--line);padding:20px 16px 14px;display:grid;grid-template-columns:minmax(0,max-content);justify-content:center}
+.calscroll{overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;padding:6px;margin:-6px}
 .months,.cells{display:grid;grid-template-columns:repeat(var(--w),10px);gap:3px}
 .months{font:11px "IBM Plex Mono",monospace;color:var(--soft);margin-bottom:6px;height:14px}
 .months span{white-space:nowrap;overflow:visible}

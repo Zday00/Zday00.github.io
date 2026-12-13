@@ -16,10 +16,11 @@
    COLOUR and TYPE: noir (nuit) ou blanc (jour) ; IBM Plex Mono pour les repères, Plex Sans pour lire.
    LAYOUT : cadre de 1120 px, barre fixe, sections aérées qui se découvrent au défilement ; projets en vignettes qui s'ouvrent. */
 :root{color-scheme:dark;
-  --bg:light-dark(#ffffff,#0a0a0a);--ink:light-dark(#111111,#ededed);--soft:light-dark(#5c5c5c,#9a9a9a);
-  --line:light-dark(#e2e2e2,#232323);--mark:light-dark(#b0b0b0,#4c4c4c);--chip:light-dark(#f4f4f4,#131313);
-  --live:light-dark(#0b7a53,#3ecf8e);--veil:light-dark(#ffffffcc,#0a0a0acc)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+  --bg:#0a0a0a;--ink:#ededed;--soft:#9a9a9a;--line:#232323;--mark:#4c4c4c;--chip:#131313;
+  --live:#3ecf8e;--live-halo:#3ecf8e38;--veil:#0a0a0acc}
+:root[data-theme=light]{color-scheme:light;
+  --bg:#ffffff;--ink:#111111;--soft:#5c5c5c;--line:#e2e2e2;--mark:#b0b0b0;--chip:#f4f4f4;
+  --live:#0b7a53;--live-halo:#0b7a5338;--veil:#ffffffcc}
 :root[lang=fr] [lang=en]:not(html),:root[lang=en] [lang=fr]:not(html){display:none}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
@@ -69,7 +70,7 @@ button{font:inherit;color:inherit}
 .now .k{display:block;font-size:12px;color:var(--soft);margin-bottom:4px}
 .now b{font-weight:500}
 .now .sub{display:block;font:12px "IBM Plex Mono",monospace;color:var(--soft);margin-top:2px}
-.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--live);box-shadow:0 0 0 3px color-mix(in srgb,var(--live) 22%,transparent);margin-inline-end:8px;vertical-align:2px}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--live);box-shadow:0 0 0 3px var(--live-halo);margin-inline-end:8px;vertical-align:2px}
 .time{font-variant-numeric:tabular-nums}
 
 /* Projets */
@@ -102,7 +103,8 @@ button{font:inherit;color:inherit}
 
 /* Fiche projet */
 dialog{width:min(760px,calc(100vw - 24px));max-height:calc(100svh - 24px);padding:0;border:1px solid var(--ink);background:var(--bg);color:var(--ink)}
-dialog::backdrop{background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(3px)}
+dialog::backdrop{background:#0a0a0ae6;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+:root[data-theme=light] dialog::backdrop{background:#ffffffe6}
 .dh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 20px;border-bottom:1px solid var(--line);font:13px "IBM Plex Mono",monospace;color:var(--soft);position:sticky;top:0;background:var(--bg)}
 .close{all:unset;cursor:pointer;min-width:44px;min-height:44px;display:grid;place-items:center;font-size:22px;color:var(--ink)}
 .db{padding:clamp(20px,4vw,36px)}

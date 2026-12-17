@@ -210,6 +210,10 @@ footer{position:relative;display:flex;flex-wrap:wrap;justify-content:space-betwe
 try{const t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;
 const l=localStorage.getItem('lang');if(l==='en'||l==='fr')document.documentElement.lang=l;}catch(e){}
 document.documentElement.classList.add('js');
+/* Filet de sécurité : si un script plante ou si rien n'est révélé, tout s'affiche (jamais de page vide). */
+(function(){var h=document.documentElement,montrer=function(){h.classList.remove('js')};
+addEventListener('error',montrer);
+setTimeout(function(){if(!document.querySelector('.rv.in'))montrer()},3000);})();
 </script>
 </head>
 <body>

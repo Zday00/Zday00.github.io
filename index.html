@@ -191,6 +191,9 @@ footer{position:relative;display:flex;flex-wrap:wrap;justify-content:space-betwe
   .bar .frame{flex-wrap:wrap;padding-bottom:0}
   .nav{order:3;width:calc(100% + 2 * clamp(18px,4vw,40px));margin-inline:calc(-1 * clamp(18px,4vw,40px));padding-inline:clamp(18px,4vw,40px);overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap;border-top:1px solid var(--line)}
   .nav::-webkit-scrollbar{display:none}
+  /* La ligne s'efface aux bords tant qu'il reste des onglets de ce côté-là */
+  .nav{--g:0px;--d:0px;-webkit-mask-image:linear-gradient(to right,transparent,#000 var(--g),#000 calc(100% - var(--d)),transparent);mask-image:linear-gradient(to right,transparent,#000 var(--g),#000 calc(100% - var(--d)),transparent)}
+  .nav.plus-g{--g:40px}.nav.plus-d{--d:48px}
   .nav a{flex:none;padding:12px 0}
   .tiles,.cols,.repos{grid-template-columns:minmax(0,1fr)}
   .gh-top{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -568,8 +571,27 @@ setTimeout(function(){if(!document.querySelector('.rv.in'))montrer()},3000);})()
   }), { threshold: 0.12 });
   const liens = [...document.querySelectorAll('.nav a')];
   const actif = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) liens.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+    if (!e.isIntersecting) return;
+    liens.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+    montrerOnglet();
   }), { rootMargin: '-45% 0px -50% 0px' });
+  /* Sur téléphone, la ligne d'onglets défile : l'onglet de la section en cours reste visible, et les bords s'effacent s'il reste des onglets à côté */
+  const nav = document.querySelector('.nav');
+  const bords = () => {
+    const reste = nav.scrollWidth - nav.clientWidth - nav.scrollLeft;
+    nav.classList.toggle('plus-g', nav.scrollLeft > 2);
+    nav.classList.toggle('plus-d', reste > 2);
+  };
+  function montrerOnglet() {
+    const a = nav.querySelector('a.on');
+    if (!a || nav.scrollWidth <= nav.clientWidth) return;
+    const rn = nav.getBoundingClientRect(), ra = a.getBoundingClientRect();
+    const cible = nav.scrollLeft + (ra.left - rn.left) - (nav.clientWidth - ra.width) / 2;
+    nav.scrollTo({ left: Math.max(0, cible), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
+  nav.addEventListener('scroll', bords, { passive: true });
+  addEventListener('resize', bords);
+  bords();
   ['projets', 'activite', 'experience', 'formation', 'competences', 'contact'].forEach(id => actif.observe(document.getElementById(id)));
 
   showTheme(); tick(); rendreProjets(); rendreGithub();
